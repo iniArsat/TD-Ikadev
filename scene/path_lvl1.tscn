@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bme4atb64iaoo"]
+
+[ext_resource type="PackedScene" uid="uid://378bayncw85c" path="res://scene/enemy_GreaseRat.tscn" id="1_qxqu2"]
+
+[sub_resource type="Curve2D" id="Curve2D_48grh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -15, 146, 0, 0, 0, 0, 191, 145, 0, 0, 0, 0, 192, 204, 0, 0, 0, 0, 953, 203, 0, 0, 0, 0, 954, 378, 0, 0, 0, 0, 606, 377, 0, 0, 0, 0, 601, 321, 0, 0, 0, 0, 190, 325, 0, 0, 0, 0, 197, 496, 0, 0, 0, 0, 1041, 497)
+}
+point_count = 10
+
+[node name="Path2D" type="Path2D"]
+position = Vector2(7, -3)
+curve = SubResource("Curve2D_48grh")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+position = Vector2(-15, 146)
+rotation = -0.00485433
+loop = false
+
+[node name="Enemy" parent="PathFollow2D" instance=ExtResource("1_qxqu2")]

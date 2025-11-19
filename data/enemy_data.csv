@@ -1,0 +1,4 @@
+enemy_type,scene_path,health,speed,coin_reward,dps_damage
+Grease_Rat,res://scene/enemy_GreaseRat.tscn,10,70,5,5
+Squirrel_Fire,res://scene/enemy_Squirrelfire.tscn,100,50,10,8
+Monkey,res://scene/enemy_Monkey.tscn,60,90,8,3

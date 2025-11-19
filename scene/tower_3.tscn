@@ -1,0 +1,90 @@
+[gd_scene load_steps=8 format=3 uid="uid://uewpaduoydcs"]
+
+[ext_resource type="Script" uid="uid://bgxcixbtsqnnn" path="res://script/tower_a.gd" id="1_8e3ky"]
+[ext_resource type="PackedScene" uid="uid://dxb8ugymiu64t" path="res://scene/ice_bullet.tscn" id="2_6m6nm"]
+[ext_resource type="Texture2D" uid="uid://d1ig5rmkg7xln" path="res://asset/towerDefense_tile249.png" id="2_d414n"]
+[ext_resource type="Texture2D" uid="uid://bpdoirv4wlyop" path="res://asset/png_palu.png" id="3_6m6nm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_om1lo"]
+radius = 144.184
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4h2n"]
+bg_color = Color(0.907609, 0.224184, 3.85046e-07, 1)
+corner_radius_top_left = 150
+corner_radius_top_right = 150
+corner_radius_bottom_right = 150
+corner_radius_bottom_left = 150
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8n8j"]
+size = Vector2(40, 30)
+
+[node name="TowerC" type="Node2D" groups=["tower"]]
+script = ExtResource("1_8e3ky")
+bullet_scene = ExtResource("2_6m6nm")
+
+[node name="Head" type="Sprite2D" parent="."]
+modulate = Color(0.866667, 0.388235, 1, 1)
+position = Vector2(-5.96046e-08, 1.42109e-14)
+rotation = 1.5708
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_d414n")
+
+[node name="Sight" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+shape = SubResource("CircleShape2D_om1lo")
+
+[node name="Aim" type="Marker2D" parent="."]
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+offset_left = -99.0
+offset_top = 27.0
+offset_right = -59.0
+offset_bottom = 67.0
+scale = Vector2(5.12756, 1.63033)
+
+[node name="Area" type="Panel" parent="Panel"]
+visible = false
+modulate = Color(1, 1, 1, 0.168627)
+layout_mode = 0
+offset_left = -8.58108
+offset_top = -104.887
+offset_right = 278.419
+offset_bottom = 182.113
+theme_override_styles/panel = SubResource("StyleBoxFlat_i4h2n")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 2.92537
+offset_top = 1.22675
+offset_right = 3913.93
+offset_bottom = 1302.23
+scale = Vector2(0.00868041, 0.0290797)
+
+[node name="TextureButton" type="TextureButton" parent="Panel/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_6m6nm")
+texture_pressed = ExtResource("3_6m6nm")
+
+[node name="TextureButton2" type="TextureButton" parent="Panel/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_6m6nm")
+texture_pressed = ExtResource("3_6m6nm")
+
+[node name="TextureButton3" type="TextureButton" parent="Panel/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_6m6nm")
+texture_pressed = ExtResource("3_6m6nm")
+
+[node name="shape" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shape"]
+shape = SubResource("RectangleShape2D_l8n8j")
+
+[connection signal="body_entered" from="Sight" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Sight" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="Panel/HBoxContainer/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Panel/HBoxContainer/TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="Panel/HBoxContainer/TextureButton3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="input_event" from="shape" to="." method="_on_shape_input_event"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg51co7y2svjl"]
+
+[ext_resource type="Script" uid="uid://y1maqoqf8nlh" path="res://script/tower_panel.gd" id="1_805qc"]
+[ext_resource type="Texture2D" uid="uid://dwghhwpbdd1gl" path="res://asset/towerDefense_tile250.png" id="2_bx5g7"]
+
+[node name="TowerPanel" type="Panel"]
+offset_right = 78.0
+offset_bottom = 74.0
+script = ExtResource("1_805qc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(39, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bx5g7")
+
+[node name="TidakCukup" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 20.0
+offset_right = 98.0
+offset_bottom = 69.0
+scale = Vector2(0.685, 0.685)
+text = "Koin Tidak 
+Cukup"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -1.0
+offset_right = 94.0
+offset_bottom = 74.0
+scale = Vector2(0.68, 0.68)
+text = "100
+
+"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

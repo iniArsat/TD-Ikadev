@@ -1,0 +1,6 @@
+tower_type,scene_path,bullet_speed,bullet_damage,cooldown,range_radius,BaseCost,upgrade_cost_level 2,upgrade_cost_level 3
+Stove_Cannon,res://scene/tower_2.tscn,250,1.0,1.5,75,1000,150,150
+Chilli_Launcher,res://scene/tower_a.tscn,400,100000,0.2,50,100,100,100
+Garlic_Barrier,res://scene/tower_garlic.tscn,0,0,5.0,120,100,200,200
+Pepper_Grinder,res://scene/tower_a.tscn,0,5,1.0,75,100,120,120
+Ice_Chiller,res://scene/tower_3.tscn,250,0.1,5.0,60,100,130,130
